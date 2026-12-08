@@ -36,24 +36,12 @@ export default defineConfig({
   initialState: {},
   request: {},
   proxy: {
-    '/auth': {
+    '/api': {
       target: 'http://127.0.0.1:3000',
       changeOrigin: true,
-      bypass: (request) => {
-        const pathname = request.url?.split('?')[0];
-        if (
-          pathname === '/auth/verified' ||
-          pathname === '/auth/verify-mail-failed'
-        ) {
-          return '/index.html';
-        }
-        return undefined;
-      },
+      pathRewrite: { '^/api': '' },
     },
-    '/profile': {
-      target: 'http://127.0.0.1:3000',
-      changeOrigin: true,
-    },
+    // 临时保留：头像使用的是 Supabase 签名上传地址。
     '/storage': {
       target: 'http://127.0.0.1:54321',
       changeOrigin: true,

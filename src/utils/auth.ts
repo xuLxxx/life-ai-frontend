@@ -89,7 +89,7 @@ export async function refreshAccessTokenFromCookie(): Promise<boolean> {
 
   refreshPromise = (async () => {
     try {
-      const response = await fetch('/auth/refresh-token', {
+      const response = await fetch('/api/auth/refresh-token', {
         method: 'POST',
         credentials: 'include',
         headers: { Accept: 'application/json' },

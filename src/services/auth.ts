@@ -12,7 +12,7 @@ export type SignInPayload = {
 };
 
 export async function signUp(data: SignUpPayload) {
-  return request('/auth/sign-up', {
+  return request('/api/auth/sign-up', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     data,
@@ -20,7 +20,7 @@ export async function signUp(data: SignUpPayload) {
 }
 
 export async function signIn(data: SignInPayload) {
-  return request('/auth/sign-in', {
+  return request('/api/auth/sign-in', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -29,14 +29,14 @@ export async function signIn(data: SignInPayload) {
 }
 
 export async function refreshAccessToken() {
-  return request('/auth/refresh-token', {
+  return request('/api/auth/refresh-token', {
     method: 'POST',
     credentials: 'include',
   });
 }
 
 export async function resendVerification(email: string) {
-  return request('/auth/resend-verification', {
+  return request('/api/auth/resend-verification', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     data: { email },

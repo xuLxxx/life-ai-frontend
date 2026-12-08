@@ -2,6 +2,7 @@
 
 import { getRequestInstance, history } from '@umijs/max';
 import { createElement } from 'react';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import UserAvatarMenu from '@/components/UserAvatarMenu';
 import { getCurrentUser } from '@/services/profile';
 import {
@@ -35,6 +36,8 @@ export const layout = () => ({
     render: (_props: unknown, dom: React.ReactNode) =>
       createElement(UserAvatarMenu, null, dom),
   },
+  unAccessible: createElement(ErrorBoundary, { status: '403' }),
+  noFound: createElement(ErrorBoundary, { status: '404' }),
   onPageChange: () => {
     if (
       !getAccessToken() &&
@@ -100,7 +103,7 @@ export const request = {
         if (
           (error.response?.status === 401 || Number(businessCode) === 401) &&
           originalRequest &&
-          originalRequest.url !== '/auth/refresh-token' &&
+          originalRequest.url !== '/api/auth/refresh-token' &&
           !originalRequest._retry
         ) {
           originalRequest._retry = true;

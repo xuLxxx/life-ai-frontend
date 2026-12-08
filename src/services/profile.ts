@@ -13,11 +13,11 @@ export type AvatarUploadResult = {
 };
 
 export async function getCurrentUser() {
-  return request<AuthUser>('/profile/me', { method: 'GET' });
+  return request<AuthUser>('/api/profile/me', { method: 'GET' });
 }
 
 export async function updateCurrentUser(data: UpdateProfilePayload) {
-  return request<AuthUser>('/profile/me', {
+  return request<AuthUser>('/api/profile/me', {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     data,
@@ -25,7 +25,7 @@ export async function updateCurrentUser(data: UpdateProfilePayload) {
 }
 
 export async function createAvatarUpload(extension: string) {
-  return request<AvatarUploadResult>('/profile/avatar/upload-url', {
+  return request<AvatarUploadResult>('/api/profile/avatar/upload-url', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     data: { extension },
@@ -33,7 +33,7 @@ export async function createAvatarUpload(extension: string) {
 }
 
 export async function getAvatarUrl(path: string) {
-  return request<{ url: string }>('/profile/avatar/url', {
+  return request<{ url: string }>('/api/profile/avatar/url', {
     method: 'GET',
     params: { path },
   });
