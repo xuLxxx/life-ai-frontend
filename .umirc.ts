@@ -97,6 +97,16 @@ export default defineConfig({
       hideInMenu: true,
     },
     {
+      name: '记账',
+      path: '/transactions',
+      component: './Transactions',
+    },
+    {
+      name: 'AI 助手',
+      path: '/ai-assistant',
+      component: './AIAssistant',
+    },
+    {
       name: '权限演示',
       path: '/access',
       component: './Access',

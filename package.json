@@ -14,8 +14,10 @@
   "dependencies": {
     "@ant-design/icons": "^5.0.1",
     "@ant-design/pro-components": "^2.4.4",
+    "@ant-design/x": "^2.10.0",
     "@umijs/max": "^4.7.34",
-    "antd": "^5.4.0"
+    "antd": "^5.4.0",
+    "dayjs": "^1.11.23"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
