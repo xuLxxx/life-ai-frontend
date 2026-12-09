@@ -1,6 +1,18 @@
 @import 'tailwindcss';
 @source "./src";
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+.ant-pro-layout,
+.ant-pro-layout-container {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+
 /* static: 强制输出全部主题变量。v4 默认 tree-shake 未使用的变量，
  * 但这些变量会被 global.less(Less 管线)及组件内联 var() 引用，
  * Tailwind 扫描不到那些引用，必须全量输出，否则浏览器报变量未定义 */

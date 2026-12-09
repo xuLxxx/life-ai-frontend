@@ -213,7 +213,7 @@ const AIAssistantPage: React.FC = () => {
   }, [messages, streamContent, operations, operationResults]);
 
   const createNewConversation = async () => {
-    const conversation = await createConversation('新对话');
+    const conversation = await createConversation('新会话');
     updateConversationState(conversation);
     setActiveId(conversation.id);
     setSidebarOpen(false);
@@ -460,7 +460,7 @@ const AIAssistantPage: React.FC = () => {
                   />
                   <div className="min-w-0">
                     <Typography.Text strong className="block truncate">
-                      {activeConversation?.title || '新对话'}
+                      {activeConversation?.title || '新会话'}
                     </Typography.Text>
                     <div className="text-xs text-text-secondary">
                       {streaming ? '正在回复…' : 'DeepSeek · 在线'}

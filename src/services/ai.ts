@@ -65,7 +65,7 @@ export function listConversations(params?: { limit?: number; cursor?: string }) 
   return request<CursorPage<AiConversation>>('/api/ai/conversations', { method: 'GET', params });
 }
 
-export function createConversation(title = '新对话') {
+export function createConversation(title = '') {
   return request<AiConversation>('/api/ai/conversations', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

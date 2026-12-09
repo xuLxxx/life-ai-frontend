@@ -1,5 +1,6 @@
 import { RobotOutlined, WarningOutlined } from '@ant-design/icons';
 import { Bubble, Think } from '@ant-design/x';
+import XMarkdown from '@ant-design/x-markdown';
 import { Alert, Avatar, Button, Card, Descriptions, Space, Tag } from 'antd';
 import type {
   AiMessage,
@@ -29,7 +30,7 @@ export function AssistantMessage({
 }) {
   return (
     <Bubble
-      content={message.content}
+      content={<XMarkdown streaming={streaming}>{message.content}</XMarkdown>}
       placement="start"
       variant="shadow"
       shape="round"
